@@ -1,5 +1,7 @@
+import { getExportSummary, getNoPenaltyResults, isAccepted } from '../status';
+import { formatCellTime } from '../time';
 import * as srk from '@algoux/standard-ranklist';
-import { resolveText, formatTimeDuration, secToTimeStr } from '@algoux/standard-ranklist-utils';
+import { resolveText } from '@algoux/standard-ranklist-utils';
 import * as XLSX from 'xlsx';
 import { SrkConverter, SrkExcelConverter } from '../types';
 
@@ -17,6 +19,7 @@ export class VJudgeReplayConverter implements SrkConverter, SrkExcelConverter {
   }
 
   private convertToAoa(ranklist: srk.Ranklist): string[][] {
+    const noPenalty = getNoPenaltyResults(ranklist.sorter);
     const aoa: string[][] = [];
     for (const row of ranklist.rows) {
       const arr: string[] = [];
@@ -30,17 +33,17 @@ export class VJudgeReplayConverter implements SrkConverter, SrkExcelConverter {
       }
       arr.push(name);
       for (const status of statuses) {
-        const { result, time, tries } = status;
+        const { result, time, tries } = getExportSummary(status, noPenalty);
         if (!result) {
           arr.push('');
           continue;
         }
-        const timeSec = time ? formatTimeDuration(time, 's', (v) => Math.floor(v)) : undefined;
-        if (result === 'AC' || result === 'FB') {
-          arr.push(`${secToTimeStr(timeSec!)}/${tries!}`);
+        if (isAccepted(result)) {
+          // VJudge requires a timestamp for a solve. Never invent a zero-second submission.
+          arr.push(time === undefined ? '' : `${formatCellTime(time, true)}/${tries}`);
           continue;
         }
-        arr.push(`(-${tries!})`);
+        arr.push(tries ? `(-${tries})` : '');
       }
       aoa.push(arr);
     }

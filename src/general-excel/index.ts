@@ -1,8 +1,8 @@
+import { getExportSummary, getNoPenaltyResults, isAccepted } from '../status';
+import { formatCellTime } from '../time';
 import * as srk from '@algoux/standard-ranklist';
 import {
   resolveText,
-  formatTimeDuration,
-  secToTimeStr,
   numberToAlphabet,
   convertToStaticRanklist,
   resolveUserMarkers,
@@ -68,6 +68,7 @@ export class GeneralExcelConverter implements SrkConverter, SrkExcelConverter {
 
   private convertToAoa(originalRanklist: srk.Ranklist): string[][] {
     const ranklist = convertToStaticRanklist(originalRanklist);
+    const noPenalty = getNoPenaltyResults(ranklist.sorter);
     const aoa: string[][] = [];
     aoa.push([
       ...ranklist.series.map((s) => s.title!),
@@ -105,19 +106,18 @@ export class GeneralExcelConverter implements SrkConverter, SrkExcelConverter {
       arr.push(resolveText(user.name));
       arr.push(resolveText((user.teamMembers || []).map((tm) => resolveText(tm.name)).join(', ')));
       arr.push(`${score.value || 0}`);
-      arr.push(secToTimeStr(formatTimeDuration(score.time || [0, 's'], 's', (v) => Math.floor(v))));
+      arr.push(formatCellTime(score.time ?? [0, 's']));
       for (const status of statuses) {
-        const { result, time, tries } = status;
+        const { result, time, tries } = getExportSummary(status, noPenalty);
         if (!result) {
           arr.push('');
           continue;
         }
-        const timeSec = time ? formatTimeDuration(time, 's', (v) => Math.floor(v)) : undefined;
-        if (result === 'AC' || result === 'FB') {
-          arr.push(`${result}/${tries!}/${secToTimeStr(timeSec!)}`);
+        if (isAccepted(result)) {
+          arr.push(`${result}/${tries ?? '--'}/${formatCellTime(time)}`);
           continue;
         }
-        arr.push(`${result}/${tries!}`);
+        arr.push(`${result}/${tries ?? '--'}`);
       }
       aoa.push(arr);
     }

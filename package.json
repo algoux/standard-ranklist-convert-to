@@ -1,6 +1,6 @@
 {
   "name": "@algoux/standard-ranklist-convert-to",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Convert standard ranklist to other ranklist formats.",
   "author": "bLue",
   "keywords": [
@@ -26,15 +26,16 @@
   ],
   "scripts": {
     "dev": "tsx src/index.ts",
+    "test": "tsc --noEmit -p tsconfig.test.json && node --import tsx --test tests/*.test.ts",
     "build": "pkgroll",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@algoux/standard-ranklist-utils": "^0.2.6",
+    "@algoux/standard-ranklist-utils": "^0.4.0",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@algoux/standard-ranklist": "^0.3.9",
+    "@algoux/standard-ranklist": "^0.4.0",
     "@types/node": "^16.18.38",
     "@typescript-eslint/eslint-plugin": "^5.61.0",
     "@typescript-eslint/parser": "^5.61.0",
@@ -47,7 +48,7 @@
     "typescript": "^4.9.5"
   },
   "peerDependencies": {
-    "@algoux/standard-ranklist": "*"
+    "@algoux/standard-ranklist": "^0.4.0"
   },
   "license": "MIT",
   "repository": {
@@ -58,7 +59,7 @@
     "url": "https://github.com/algoux/standard-ranklist-convert-to/issues"
   },
   "homepage": "https://github.com/algoux/standard-ranklist-convert-to#readme",
-  "srkSupportedVersions": ">=0.3.0 <0.4.0",
+  "srkSupportedVersions": ">=0.3.0 <0.5.0",
   "pnpm": {
     "overrides": {
       "esbuild": "0.23.1"

@@ -9,16 +9,16 @@ overrides:
 
 dependencies:
   '@algoux/standard-ranklist-utils':
-    specifier: ^0.2.6
-    version: 0.2.6(@algoux/standard-ranklist@0.3.9)
+    specifier: ^0.4.0
+    version: 0.4.0(@algoux/standard-ranklist@0.4.0)
   xlsx:
     specifier: ^0.18.5
     version: 0.18.5
 
 devDependencies:
   '@algoux/standard-ranklist':
-    specifier: ^0.3.9
-    version: 0.3.9
+    specifier: ^0.4.0
+    version: 0.4.0
   '@types/node':
     specifier: ^16.18.38
     version: 16.18.38
@@ -57,21 +57,20 @@ packages:
     engines: {node: '>=0.10.0'}
     dev: true
 
-  /@algoux/standard-ranklist-utils@0.2.6(@algoux/standard-ranklist@0.3.9):
-    resolution: {integrity: sha512-B0QyojNN1i4MGKRDmixCYTGrG31EM/Q4fh7tE+tdSWO7vnS8H9nnIAhUDYOG5AFSWr9Wb+PJZGICz+D5oyM/Bw==}
+  /@algoux/standard-ranklist-utils@0.4.0(@algoux/standard-ranklist@0.4.0):
+    resolution: {integrity: sha512-XB6aFjQVWcyj+LiqmsXEpGfPlslZVVevYj1g93IB4htzJc1ymwUq+RfNrk6ziApDIsofLtt/pFeoXx/J90ca/w==}
     peerDependencies:
-      '@algoux/standard-ranklist': '*'
+      '@algoux/standard-ranklist': ^0.4.0
     dependencies:
-      '@algoux/standard-ranklist': 0.3.9
+      '@algoux/standard-ranklist': 0.4.0
       '@types/semver': 7.5.0
-      bcp-47-match: 2.0.3
       bignumber.js: 9.1.1
       semver: 7.5.4
       textcolor: 1.0.2
     dev: false
 
-  /@algoux/standard-ranklist@0.3.9:
-    resolution: {integrity: sha512-DdxZqQtdSDfZ/AzoGzioJrMuwBD/poeonOG/tzs562ZOZqhnen7bPsgtZe2SsXFmNlfqdj0D27eFkbL5uWhmEA==}
+  /@algoux/standard-ranklist@0.4.0:
+    resolution: {integrity: sha512-bWs+7Ay7446aAT4p5iZtMSz4tX8viWqzkC8sskFYvaPqsiEJy+Mqex15HM0yvwQoNLuvyeWKebygaXdZkqFmWA==}
 
   /@esbuild/aix-ppc64@0.23.1:
     resolution: {integrity: sha512-6VhYk1diRqrhBAqpJEdjASR/+WVRtfjpqKuNw11cLiaWpAT/Uu+nokB+UJnevzy/P9C/ty6AOe0dwueMrGh/iQ==}
@@ -865,10 +864,6 @@ packages:
   /balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
     dev: true
-
-  /bcp-47-match@2.0.3:
-    resolution: {integrity: sha512-JtTezzbAibu8G0R9op9zb3vcWZd9JF6M0xOYGPn0fNCd7wOpRB1mU2mH9T8gaBGbAAyIIVgB2G7xG0GP98zMAQ==}
-    dev: false
 
   /bignumber.js@9.1.1:
     resolution: {integrity: sha512-pHm4LsMJ6lzgNGVfZHjMoO8sdoRhOzOH4MLmY65Jg70bpxCKu5iOHNJyfF6OyvYw7t8Fpf35RuzUyqnQsj8Vig==}
